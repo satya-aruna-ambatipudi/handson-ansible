@@ -1,0 +1,16 @@
+all:
+  children:
+    webservers:
+      hosts:
+        web-01:
+          ansible_host: 10.0.1.10
+        web-02:
+          ansible_host: 10.0.1.11
+    databases:
+      hosts:
+        db-01:
+          ansible_host: 10.0.2.50
+    prod:
+      children:
+        webservers:
+        databases:
