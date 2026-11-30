@@ -1,7 +1,7 @@
 all:
+  hosts:
+    ansible_host: 172.31.23.205
   children:
-    hosts:
-      ansible_host: 172.31.23.205
     webservers:
       hosts:
         web-01:
