@@ -1,0 +1,47 @@
+---
+- name: configure web servers
+  hosts: local
+  connection: local
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Ensure nginx installed
+      ansible.builting.package:
+        name: nginx
+        state: installed
+
+    - name: Create dedicated application user
+      ansible.builtin.user:
+        name: appuser
+        shell: /sbin/nologin
+        system: true
+        state: present
+
+    - name: Ensure app directory exists with proper ownership
+      ansible.builtin.file:
+        name: /app
+        state: directory
+        owner: appuser
+        group: appuser
+        mode: "0755"
+
+    - name: Deploy nginx site configuration
+      ansible.builtin.copy:
+        src: webapp.conf 
+        dest: /etc/nginx/conf.d/webapp.conf
+        owner: root
+        group: root
+        mode: "0644"
+        validate: "nginx -t -c %s"
+
+    - name: Ensure nginx service is started and enabled
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: Execute initialization script idempotently
+      ansible.builtin.command:
+        cmd: echo "Command executed"
+        creates: /home/ec2-user/checkfile
