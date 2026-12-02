@@ -1,7 +1,6 @@
 ---
 - name: configure web servers
-  hosts: local
-  connection: local
+  hosts: localhost
   become: true
   gather_facts: true
 
