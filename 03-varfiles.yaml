@@ -1,0 +1,25 @@
+---
+- name: Deploy application configuration
+  hosts: localhost
+  become: true
+  var_files: 
+  - app_vars.yaml
+  
+  tasks:
+     
+    - name: Ensure config_dir exists
+      ansible.builtin.file:
+        name: "{{ config_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Print active port for debugging from var files
+      ansible.builtin.debug:
+        msg: "Deploying {{ app_name }} on port {{ app_port }} with log level {{ log_level }}"
+
+    - name: Print active port for debugging
+      vars:
+        app_port: 80
+        log_level: WARN
+      ansible.builtin.debug:
+        msg: "Deploying {{ app_name }} on port {{ app_port }} with log level {{ log_level }}"

@@ -1,0 +1,5 @@
+  vars: 
+    app_name: payment-service
+    app_port: 8080
+    log_level: INFO
+    config_dir: "/etc/{{ app_name }}"
