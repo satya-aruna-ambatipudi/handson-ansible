@@ -9,6 +9,10 @@
     config_dir: "/etc/{{ app_name }}"
   
   tasks:
+    vars:
+      app_port: 80
+      log_level: WARN
+      
     - name: Ensure config_dir exists
       ansible.builtin.file:
         name: "{{ config_dir }}"
