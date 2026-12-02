@@ -8,6 +8,8 @@
   tasks:
      
     - name: Ensure config_dir exists
+      vars:
+        config_dir: "/etc/{{ app_name }}"
       ansible.builtin.file:
         name: "{{ config_dir }}"
         state: directory
