@@ -6,7 +6,7 @@
       private: false
 
     - name: app_password
-      prompt: :Enter app password" 
+      prompt: "Enter app password" 
       private: true   # Hides user typing (default is true)
       confirm: true # Forces user to retype the password for verificaion
 
@@ -19,3 +19,13 @@
     - name: Show entered values
       ansible.builtin.debug:
         msg: "Deploying {{ app_name }} on port {{ app_port }}"
+
+  # prompt mid playbook
+    - name: Ask for target environment
+      ansible.builtin.pause:
+        prompt: "Which environment do you want to deploy to? (dev/prod)"
+      register: env_input
+
+    - name: Print the captured input
+      ansible.builtin.debug:
+        msg: "Entered input {{ env_input }} Deploying to {{ env_input.user_input }}"
