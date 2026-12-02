@@ -1,5 +1,5 @@
 - name: Configure web servers
-  hosts: localhost
+  hosts: local
 
   tasks:
     - name: Print inventory variables
