@@ -1,0 +1,7 @@
+- name: Configure web servers
+  hosts: localhost
+
+  tasks:
+    - name: Print inventory variables
+      ansible.builtin.debug:
+        msg: "Host {{ inventory_hostname }} runs {{ app_name }} on port {{ app_port }}"
