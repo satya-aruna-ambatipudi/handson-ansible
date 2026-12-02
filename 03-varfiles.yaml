@@ -2,7 +2,7 @@
 - name: Deploy application configuration
   hosts: localhost
   become: true
-  var_files: 
+  vars_files: 
   - app_vars.yaml
   
   tasks:
