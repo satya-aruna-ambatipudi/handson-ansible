@@ -51,7 +51,8 @@
       ansible.builtin.command: nginx -t
       changed_when: false
       notify: Reload nginx
+
     - name: Reload nginx
-        ansible.builtin.service:
-          name: nginx
-          state: reloaded
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded
