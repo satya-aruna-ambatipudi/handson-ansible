@@ -6,13 +6,11 @@
   
   tasks:
      
-    # - name: Ensure config_dir exists
-    #   vars:
-    #     config_dir: "/etc/{{ app_name }}"
-    #   ansible.builtin.file:
-    #     name: "{{ config_dir }}"
-    #     state: directory
-    #     mode: "0755"
+    - name: Ensure config_dir exists
+      ansible.builtin.file:
+        name: "{{ config_dir }}"
+        state: directory
+        mode: "0755"
 
     - name: Print active port for debugging from var files
       ansible.builtin.debug:
