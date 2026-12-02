@@ -1,0 +1,21 @@
+- name: Deploy Application
+  hosts: localhost
+  vars_prompt:
+    - name: app_name
+      prompt: "Enter the app name"
+      private: false
+
+    - name: app_password
+      prompt: :Enter app password" 
+      private: true   # Hides user typing (default is true)
+      confirm: true # Forces user to retype the password for verificaion
+
+    - name: app_port
+      prompt: "Enter the port number"
+      default: "8080"
+      private: false
+
+  tasks:
+    - name: Show entered values
+      ansible.builtin.debug:
+        msg: "Deploying {{ app_name }} on port {{ app_port }}"
