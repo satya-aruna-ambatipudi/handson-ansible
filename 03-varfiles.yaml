@@ -3,7 +3,7 @@
   hosts: localhost
   become: true
   vars_files: 
-  - app_vars.yaml
+    - app_vars.yaml
   
   tasks:
      
