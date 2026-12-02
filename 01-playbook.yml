@@ -7,7 +7,7 @@
 
   tasks:
     - name: Ensure nginx installed
-      ansible.builting.package:
+      ansible.builtin.package:
         name: nginx
         state: installed
 
