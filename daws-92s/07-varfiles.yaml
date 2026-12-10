@@ -1,0 +1,10 @@
+- name: Demo on var files
+  hosts: local
+  connection: local
+  var_files:
+    - course.yaml
+
+  tasks:
+  - name: print variables from var files
+    ansible.builtin.debug:
+      msg: "Hi, I am learning {{ Course }}" 
