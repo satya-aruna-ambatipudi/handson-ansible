@@ -1,0 +1,17 @@
+- name: varibles from prompt
+  hosts: local
+  conection: local
+
+  vars_prompt:
+    - name: username
+      prompt: Please enter username
+      private: false
+    
+    - name: password
+      prompt: Please enter the password
+      private: true
+
+  tasks:
+  - name: print variables from prompt
+    ansible.builtin.debug:
+      msg: "Username is {{ usename }}, Password is {{ password }}"
