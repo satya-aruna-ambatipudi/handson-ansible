@@ -1,0 +1,7 @@
+- name: Demo on inventory variables
+  hosts: frontend
+
+  tasks:
+  - name: Print variables from inventory
+    ansible.builtin.debug:
+      msg : " Hi, I am learning {{ Course }}"
