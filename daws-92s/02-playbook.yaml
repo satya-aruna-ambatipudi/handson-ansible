@@ -1,0 +1,23 @@
+- name: demo on print play1
+  hosts: local
+  
+  tasks:
+  - name : print msg to screen
+    ansible.builtin.debug:
+      msg: "Hello from play1 task1"
+
+  - name : task2
+    ansible.builtin.debug:
+      msg : "Hello from play1 task2"
+
+- name: demo on print play2
+  hosts: local
+  
+  tasks:
+  - name : print msg to screen
+    ansible.builtin.debug:
+      msg: "Hello from play2 task1"
+
+  - name : task2
+    ansible.builtin.debug:
+      msg : "Hello from play2 task2"
