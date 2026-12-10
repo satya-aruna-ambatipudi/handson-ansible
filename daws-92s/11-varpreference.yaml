@@ -1,8 +1,8 @@
 - name: Demo on variable preference
   hosts: local
   connection: local
-  vars:
-    Course: DevOps From Play
+  # vars:
+  #   Course: DevOps From Play
   
   # vars_files:
   #   - course.yaml
