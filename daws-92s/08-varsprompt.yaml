@@ -14,4 +14,4 @@
   tasks:
   - name: print variables from prompt
     ansible.builtin.debug:
-      msg: "Username is {{ usename }}, Password is {{ password }}"
+      msg: "Username is {{ username }}, Password is {{ password }}"
