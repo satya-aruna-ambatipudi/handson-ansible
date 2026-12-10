@@ -1,5 +1,6 @@
 - name: demo on print play1
   hosts: local
+  connection: local
   
   tasks:
   - name : print msg to screen
@@ -12,6 +13,7 @@
 
 - name: demo on print play2
   hosts: local
+  connection: local
   
   tasks:
   - name : print msg to screen
