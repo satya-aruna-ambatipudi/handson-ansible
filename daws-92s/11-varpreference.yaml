@@ -7,10 +7,10 @@
   # vars_files:
   #   - course.yaml
 
-  vars_prompt:
-    - name: Course
-      prompt: "Enter the course name"
-      private: false
+  # vars_prompt:
+  #   - name: Course
+  #     prompt: "Enter the course name"
+  #     private: false
 
   tasks:
   - name: Print varable preference
