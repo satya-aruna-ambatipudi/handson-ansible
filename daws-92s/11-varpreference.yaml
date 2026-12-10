@@ -14,7 +14,7 @@
 
   tasks:
   - name: Print varable preference
-    vars:
-      Course: DevOps From Task
+    # vars:
+    #   Course: DevOps From Task
     ansible.builtin.debug:
       msg: "Hi, I am learning {{ Course }}"
