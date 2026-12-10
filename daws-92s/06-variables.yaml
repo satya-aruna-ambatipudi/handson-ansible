@@ -1,0 +1,16 @@
+- name: demo on task level variables
+  hosts: local
+  connection: local
+  vars:
+    Course: DevOps
+
+  tasks:
+  - name: print play level variables
+    ansible.builtin.debug:
+      msg: "Hi, I am learning {{ Course }}"
+
+  - name: override with task level variables
+    vars:
+      Course: DevSecOps
+    ansible.builtin.debug:
+      msg: "Hi I am learning {{ Course }}"
