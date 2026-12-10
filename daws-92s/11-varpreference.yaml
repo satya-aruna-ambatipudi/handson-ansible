@@ -1,0 +1,20 @@
+- name: Demo on variable preference
+  hosts: local
+  connection: local
+  vars:
+    Course: DevOps From Play
+  
+  vars_files:
+    - course.yaml
+
+  vars_prompt:
+    - name: Course
+      prompt: "Enter the course name"
+      private: false
+
+  tasks:
+  - name: Print varable preference
+    vars:
+      Course: DevOps From Task
+    ansible.builtin.debug:
+      msg: "Hi, I am learning {{ Course }}"
