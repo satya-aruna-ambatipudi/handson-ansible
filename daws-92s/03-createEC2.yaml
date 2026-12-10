@@ -1,8 +1,16 @@
 - name: Create EC2 insance
   hosts: local
   connection: local
+  become: true
 
   tasks:
+  - name : install python libraries boto3, botocore
+    ansible.builtin.pip:
+      executable: pip3.9
+      name:
+        - boto3
+        - botocore
+        
   - name: Create EC2 instance with termination protection turned on
     amazon.aws.ec2_instance:
       name: "webserver"
