@@ -9,7 +9,7 @@
 
   - name: Print OS fmily
     ansible.builtin.debug:
-      msg: " OS family is {{ ansible_facts['os_family'] }}
+      msg: " OS family is {{ ansible_facts['os_family'] }}"
 
   - name: Print Prvate IP 
     ansible.builtin.debug:
