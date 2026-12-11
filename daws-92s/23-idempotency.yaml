@@ -1,0 +1,11 @@
+- name: Demo on idempotency
+  hosts: local
+  connection: local
+  become: yes
+
+  tasks:
+  - name: create roboshop user
+    ansible.builtin.user:
+      name: roboshop
+
+  
