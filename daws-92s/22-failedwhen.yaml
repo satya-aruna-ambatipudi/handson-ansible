@@ -37,6 +37,7 @@
     ansible.builtin.command: grep -q "stdout_callback=xml" ansible.cfg
     register: flag_check
     changed_when: false
+    ignore_errors: true
 
   - name: Check if feature flag exists
     ansible.builtin.command: grep -q "stdout_callback=xml" ansible.cfg
