@@ -2,7 +2,7 @@
   hosts: local
   connection: local
   vars:
-    env_name: 
+    env_name: None
 
   tasks:
   - name: print the course
