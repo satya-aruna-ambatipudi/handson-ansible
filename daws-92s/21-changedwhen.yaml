@@ -3,6 +3,9 @@
   connection: local
 
   tasks:
-  - name: Execute a read only command
+  - name: Execute a read only command shows status as changed everytime though nothing changed
     ansible.builtin.command: ansible --version
-    
+
+  - name: Use changed_when flag to show nothing changed on the host
+    ansible.builtin.command: ansible --version
+    changed_when: false
