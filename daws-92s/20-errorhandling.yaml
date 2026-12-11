@@ -1,6 +1,6 @@
 - name: create user
   hosts: local
-  connecion: local
+  connection: local
   become: yes
   vars:
     username: roboshop
