@@ -1,0 +1,19 @@
+- name: Install packages
+  hosts: local
+  connection: local
+  become: true
+  vars:
+    packages:
+    - nginx
+    - mysql
+    - net-tools
+    - git
+    - htop
+
+  tasks:
+  - name: Install packages
+    ansible.builtin.package:
+      name: "{{ item }}"
+      state: present
+    loop: "{{ packages }}"
+    
