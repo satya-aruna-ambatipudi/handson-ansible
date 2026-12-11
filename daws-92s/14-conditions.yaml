@@ -1,0 +1,21 @@
+- name: even or odd
+  hosts: local
+  connection: local
+  vars:
+    given_number: 10
+
+  tasks: 
+  - name: is even
+    ansible.builtin.debug:
+      msg: "{{ given_number }} is even"
+    when: given_number % 2 == 0
+
+  - name: is odd
+    ansible.builtin.debug:
+      msg: "{{ given_number }} is even"
+    when: given_number % 2 != 0
+
+  - name: is Redhat
+    ansible.builtin.debug:
+      msg: Distribution is Redhat
+    when: ansible_facts.os_family == 'Redhat'
