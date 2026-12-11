@@ -1,0 +1,20 @@
+- name: Demo on command vs Shell
+  hosts: local
+  connection: local
+
+  tasks:
+  - name: check for a user in /etc/password
+    ansible.builtin.command: cat /etc/password | grep roboshop
+    register: roboshop_output
+
+  - name: print the roboshop_output
+    ansible.builtin.debug:
+      msg: "{{ roboshop_output }}"
+
+  - name: redirect output of /etc/password to /tmp/users.txt
+    ansible.builtin.command: cat /etc/password > /tmp/users.txt
+    register: file_output
+
+  - name: print the roboshop_output
+    ansible.builtin.debug:
+      msg: "{{ file_output }}"
