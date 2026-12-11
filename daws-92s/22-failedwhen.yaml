@@ -26,3 +26,20 @@
   - name: Print results when file doesn't exist
     debug:
       msg: "{{ find_output }}"
+
+  - name: Check if feature flag exists
+    ansible.builtin.command: grep -q "stdout_callback=yaml" ansible.cfg
+    register: flag_check
+    changed_when: false
+    failed_when: flag_check.rc not in [0, 1]
+
+  - name: Check if feature flag exists
+    ansible.builtin.command: grep -q "stdout_callback=xml" ansible.cfg
+    register: flag_check
+    changed_when: false
+
+  - name: Check if feature flag exists
+    ansible.builtin.command: grep -q "stdout_callback=xml" ansible.cfg
+    register: flag_check
+    changed_when: false
+    failed_when: flag_check.rc not in [0, 1]
