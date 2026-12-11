@@ -6,6 +6,8 @@
     course:
     trainer: false
 
+    username: satya 
+
   tasks:
   - name: print the course
     ansible.builtin.debug:
@@ -14,3 +16,10 @@
           env_name: {{ custom_env | default('staging', true) }}
           course: {{ course | default('devops', true) }}
           trainer: {{ trainer | default('Sivakumar', true) }}
+
+  - name: Create a user with optional group and comment
+    ansible.builtin.user:
+      name: "{{ username }}"
+      group: "{{ user_group | default(omit) }}"
+      comment: "{{ user_comment | default(omit) }}"
+      state: present
