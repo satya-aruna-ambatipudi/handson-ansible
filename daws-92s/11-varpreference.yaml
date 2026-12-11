@@ -18,3 +18,12 @@
     #   Course: DevOps From Task
     ansible.builtin.debug:
       msg: "Hi, I am learning {{ Course }}"
+
+# Variable preference
+# =====================
+# 1. cmd
+# 2. Task
+# 3. Var files
+# 4. Prompt
+# 5. Play
+# 6. Inventory
