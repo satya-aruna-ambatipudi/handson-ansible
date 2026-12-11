@@ -15,8 +15,8 @@
       months: 4
     exact_duration_in_months: 4.5
 
-    tasks:
-    - name: print info and datatype 
-      ansible.builtin.debug:
-        msg: |
-          course: "{{ course }}", datatype: "{{ course | type_debug }}"
+  tasks:
+  - name: print info and datatype 
+    ansible.builtin.debug:
+      msg: |
+        course: {{ course }}, datatype: {{ course | type_debug }}
