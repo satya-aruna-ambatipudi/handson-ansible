@@ -8,3 +8,21 @@
 
   - name: find a file in current directory and check for errors if it is there or not there
     ansible.builtin.command: find . -name ansible.cfgg
+
+  - name: find a file in current directory and check for output/errors if it is there or not there
+    ansible.builtin.command: find . -name ansible.cfg
+    changed_when: false
+    register: find_results
+    
+  - name: Print results when file exists
+    debug:
+      msg: "{{ find_results }}"
+
+  - name: find a file in current directory and check for errors if it is there or not there
+    ansible.builtin.command: find . -name ansible.cfgg
+    changed_when: false
+    register: find_output
+
+  - name: Print results when file doesn't exist
+    debug:
+      msg: "{{ find_output }}"
