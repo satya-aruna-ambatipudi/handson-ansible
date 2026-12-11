@@ -30,4 +30,4 @@
     ansible.builtin.debug:
       msg: |
             Topics are: {{ topics | split(', ') }}
-            Topics are: {{ topics | split(',') | trim }}
+            Topics are: {{ topics | split(',') | trim() }}
