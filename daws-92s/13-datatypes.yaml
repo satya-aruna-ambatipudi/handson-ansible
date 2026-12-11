@@ -19,4 +19,4 @@
     - name: print info and datatype 
       ansible.builtin.debug:
         msg: |
-          course: {{ course }}, type: {{ course | type_debug }}
+          course: {{ course }}, datatype: {{ course | type_debug }}
