@@ -10,5 +10,5 @@
   - name: Print Facts
     ansible.builtin.debug:
       msg: |
-           " OS family is {{ ansible_facts['os_family'], ansible_facts.os_family }}"
-           "Private IP is {{ ansible_facts['all_ipv4_addresses'][0] , ansible_facts['default_ipv4']['address'], ansible_facts['default_ipv4'].address}}"
+           OS family is {{ ansible_facts['os_family'], ansible_facts.os_family }}
+           Private IP is {{ ansible_facts['all_ipv4_addresses'][0] , ansible_facts['default_ipv4']['address'], ansible_facts['default_ipv4'].address}}
