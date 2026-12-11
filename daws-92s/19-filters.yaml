@@ -1,6 +1,7 @@
 - name: Demo on filters
   hosts: local
   connection: local
+  become: true
   vars:
     env_name: None
     course:
