@@ -2,7 +2,7 @@
   hosts: local
   connection: local
   vars:
-    course: AIOps wtih DevSecOps on AWS # string
+    course: "AIOps wtih DevSecOps on AWS" # string
     duration_in_hrs: 150 # number
     is_live_session: true # bool
     topics: # list
@@ -17,6 +17,6 @@
 
     tasks:
     - name: print info and datatype 
-    ansible.builtin.debug:
-      msg: |
-        course: {{ course }}, type: {{ course | type_debug }}
+      ansible.builtin.debug:
+        msg: |
+          course: {{ course }}, type: {{ course | type_debug }}
