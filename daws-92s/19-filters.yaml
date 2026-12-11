@@ -9,6 +9,10 @@
     packages: "nginx,curl,jq"
     username: satya 
     topics: "Linux, Shell, Ansible, Terraform, Docker"
+    my_name:
+    - Satya
+    - Aruna
+    - Ambatipudi
 
   tasks:
   - name: print the course
@@ -36,3 +40,6 @@
     ansible.builtin.debug:
       msg: "{{ packages.split(',') }}"
 
+  - name: Convert List to String
+    ansible.builtin.debug:
+      msg: "Full Name : {{ my_name | join(' ') }}"
