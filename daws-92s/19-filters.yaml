@@ -29,7 +29,7 @@
   - name: Convert string to List 
     ansible.builtin.debug:
       msg: |
-            Topics are: {{ topics | split(', ') }}
+            Topics are: {{ topics.split(', ') }}
             Topics are: {{ topics | split(',') | map('trim') }}
 
   - name: Split comma-separated string
