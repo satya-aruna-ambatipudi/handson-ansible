@@ -7,4 +7,4 @@
     ansible.builtin.debug:
       msg: |
            Hi {{ person_name | default('Satya') }}
-           I am learning {{ course | optional }}
+           I am learning {{ course | default('omit') }}
