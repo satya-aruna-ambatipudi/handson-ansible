@@ -3,21 +3,21 @@
   connection: local
 
   tasks:
-  - name: check for a user in /etc/password
-    ansible.builtin.command: cat /etc/password | grep roboshop
+  - name: check for a user in /etc/passwd
+    ansible.builtin.command: cat /etc/passwd | grep roboshop
     register: roboshop_output
     ignore_errors: true
 
-  - name: check for a user in /etc/password
-    ansible.builtin.shell: cat /etc/password | grep roboshop
+  - name: check for a user in /etc/passwd
+    ansible.builtin.shell: cat /etc/passwd | grep roboshop
     register: roboshop_output    
 
   - name: print the roboshop_output
     ansible.builtin.debug:
       msg: "{{ roboshop_output }}"
 
-  - name: redirect output of /etc/password to /tmp/users.txt
-    ansible.builtin.shell: cat /etc/password > /tmp/users.txt
+  - name: redirect output of /etc/passwd to /tmp/users.txt
+    ansible.builtin.shell: cat /etc/passwd > /tmp/users.txt
     register: file_output
 
   - name: print the roboshop_output
