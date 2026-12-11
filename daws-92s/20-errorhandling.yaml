@@ -8,4 +8,6 @@
   tasks:
   - name: check user exists
     ansible.builtin.command: id {{ username }}
+    register: output
     chaged_when: false
+    
