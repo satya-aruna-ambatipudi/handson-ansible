@@ -8,5 +8,16 @@
   tasks:
   - name: check user exists
     ansible.builtin.command: id {{ username }}
-    register: output
+    register: cmd_output
     ignore_errors: true
+
+  - name: print cmd output
+    ansible.builtin.debug:
+      msg: "{{ cmd_output }}"
+
+  - name: create user 
+    ansible.builtin.user:
+      name: "{{ username }}"
+      state: present
+    when: cmd_output.rc != 0
+
