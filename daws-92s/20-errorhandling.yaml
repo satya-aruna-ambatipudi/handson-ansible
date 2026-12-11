@@ -9,4 +9,4 @@
   - name: check user exists
     ansible.builtin.command: id {{ username }}
     register: output
-    changed_when: false
+    ignore_errors: true
