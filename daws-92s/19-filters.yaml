@@ -3,12 +3,14 @@
   connection: local
   vars:
     env_name: None
+    course:
+    trainer: false
 
   tasks:
   - name: print the course
     ansible.builtin.debug:
       msg: |
-           Hi {{ person_name | default('Satya') }}
-           env_name: {{ custom_env | default('staging', true) }}
-
-           I am learning {{ course | default('devops') }}
+          Hi {{ person_name | default('Satya') }}
+          env_name: {{ custom_env | default('staging', true) }}
+          course: {{ course | default('devops', true) }}
+          trainer: {{ trainer | default('Sivakumar', true) }}
