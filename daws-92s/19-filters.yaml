@@ -6,7 +6,7 @@
     env_name: None
     course: 
     trainer: false
-
+    packages: "nginx,curl,jq"
     username: satya 
     topics: "Linux, Shell, Ansible, Terraform, Docker"
 
@@ -31,3 +31,8 @@
       msg: |
             Topics are: {{ topics | split(', ') }}
             Topics are: {{ topics | split(',') | map('trim') }}
+
+  - name: Split comma-separated string
+    ansible.builtin.debug:
+      msg: "{{ packages.split(',') }}"
+
