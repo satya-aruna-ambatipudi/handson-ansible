@@ -20,3 +20,8 @@
     ansible.builtin.debug:
       msg: |
         course: {{ course }}, datatype: {{ course | type_debug }}
+        duration_in_hrs: {{ duration_in_hrs }}, datatype: {{ duration_in_hrs | type_debug }}
+        is_live_session: {{ is_live_session }}, datatype: {{ is_live_session | type_debug }}
+        topics: {{ topics }}, datatype: {{ topics | type_debug }}
+        more_details: {{ more_details }}, datatype: {{ more_details | type_debug }}
+        exact_duration_in_months: {{ exact_duration_in_months }}, datatype: {{ exact_duration_in_months | type_debug }}
