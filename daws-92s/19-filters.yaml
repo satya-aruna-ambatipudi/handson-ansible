@@ -4,10 +4,11 @@
   become: true
   vars:
     env_name: None
-    course:
+    course: 
     trainer: false
 
     username: satya 
+    topics: "Linux, Shell, Ansible, Terraform, Docker"
 
   tasks:
   - name: print the course
@@ -24,3 +25,7 @@
       group: "{{ user_group | default(omit) }}"
       comment: "{{ user_comment | default(omit) }}"
       state: present
+
+  - name: Convert string to List 
+    ansible.builtin.debug:
+      msg: "Topics are: {{ topics | split(', ') }}"
