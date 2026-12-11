@@ -1,0 +1,17 @@
+- name: install nginx on redhat and ubuntu
+  hosts: local
+  connection: local
+  become: yes
+
+  tasks:
+  - name: is Redhat
+    ansible.builtin.dnf:
+      name: nginx
+      state: present
+    when: ansible_facts.os_family == 'RedHat'
+
+  - name: is Ubuntu
+    ansible.builtin.apt:
+      name: nginx
+      state: present
+    when: ansible_facts.os_family == 'Ubuntu'
