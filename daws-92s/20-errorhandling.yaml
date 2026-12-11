@@ -7,5 +7,4 @@
 
   tasks:
   - name: check user exists
-    command: id {{ username }}
-    
+    ansible.builtin.command: id {{ username }}
