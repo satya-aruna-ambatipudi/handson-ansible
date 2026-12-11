@@ -1,6 +1,8 @@
 - name: Demo on filters
   hosts: local
   connection: local
+  vars:
+    env_name: 
 
   tasks:
   - name: print the course
