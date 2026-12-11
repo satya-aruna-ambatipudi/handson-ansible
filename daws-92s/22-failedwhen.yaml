@@ -1,0 +1,9 @@
+- name: Demo on failed wheh
+  hosts: local
+  connection: local
+
+  tasks: 
+  - name: find a file in current directory and check for output/errors 
+
+  - name: find a file in current directory and check for errors if it is there or not there
+    ansible.builtin.command: find . -name ansible.cfgg
