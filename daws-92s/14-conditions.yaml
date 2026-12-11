@@ -18,4 +18,4 @@
   - name: is Redhat
     ansible.builtin.debug:
       msg: Distribution is Redhat
-    when: ansible_facts.os_family == 'Redhat'
+    when: ansible_facts.os_family == 'RedHat'
