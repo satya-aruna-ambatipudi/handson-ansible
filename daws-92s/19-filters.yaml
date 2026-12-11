@@ -7,4 +7,6 @@
     ansible.builtin.debug:
       msg: |
            Hi {{ person_name | default('Satya') }}
-           I am learning {{ course | default('omit') }}
+           env_name: {{ custom_env | default('staging', true) }}
+
+           I am learning {{ course | default('devops') }}
