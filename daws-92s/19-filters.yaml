@@ -14,10 +14,10 @@
   - name: print the course
     ansible.builtin.debug:
       msg: |
-          Hi {{ person_name | default('Satya') }}
-          env_name: {{ custom_env | default('staging', true) }}
-          course: {{ course | default('devops', true) }}
-          trainer: {{ trainer | default('Sivakumar', true) }}
+           Hi {{ person_name | default('Satya') }}
+           env_name: {{ custom_env | default('staging', true) }}
+           course: {{ course | default('devops', true) }}
+           trainer: {{ trainer | default('Sivakumar', true) }}
 
   - name: Create a user with optional group and comment
     ansible.builtin.user:
@@ -28,4 +28,6 @@
 
   - name: Convert string to List 
     ansible.builtin.debug:
-      msg: "Topics are: {{ topics | split(', ') }}"
+      msg: |
+            Topics are: {{ topics | split(', ') }}
+            Topics are: {{ topics | split(',') | trim }}
