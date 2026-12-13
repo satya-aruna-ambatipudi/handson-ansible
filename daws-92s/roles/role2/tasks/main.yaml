@@ -6,9 +6,9 @@
   debug:
     msg: "Hi, I am from role1, msg-1"
 
-- name: set os RedHat
+- name: set os Debian
   set_fact:
-    os: "RedHat"
+    os: "Debian"
 
 - name: print os
   debug:
