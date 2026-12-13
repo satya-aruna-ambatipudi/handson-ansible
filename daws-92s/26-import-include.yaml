@@ -14,7 +14,7 @@
   - name: import role2 # The impoted role tasks replaces this and this task is not executed
     import_role:
       name: role2
-    when: os == "RedHat"  # condition applies on all the impoted tasks and ignores if we change it dynamically
+    when: os == "Debian"  # condition applies on all the impoted tasks and checked for before executing each task dynamically
 
 # TASK [include role1] 
 
