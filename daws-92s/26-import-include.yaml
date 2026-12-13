@@ -13,13 +13,6 @@
       - one 
       - two
 
-  - name: import role2 # The included role is called during execution and when this task is executed
-    import_role:
-      name: role2
-    loop:
-      - one
-      - two
-
   - name: include role1 # The included role is called during execution and when this task is executed
     include_role:
       name: role1
