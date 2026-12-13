@@ -9,12 +9,12 @@
   - name: include role1 # The included role is called during execution and when this task is executed
     include_role:
       name: role1
-    when: os == "RedHat"
+    when: os == "Debian" # condition is checked only once on the parent task
 
   - name: import role2 # The impoted role tasks replaces this and this task is not executed
     import_role:
       name: role2
-    when: os == "Debian"
+    when: os == "RedHat"  # condition is checked on all the impoted tasks
 
 # TASK [include role1] 
 
