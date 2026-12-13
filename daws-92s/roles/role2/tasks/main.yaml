@@ -8,7 +8,7 @@
 
 - name: set os Debian
   set_fact:
-    os: "Debian"
+    os: "RedHat"
 
 - name: print os
   debug:
