@@ -6,10 +6,12 @@
   - name: include role1 # The included role is called during execution and when this task is executed
     include_role:
       name: role1
+    when: true
 
   - name: import role2 # The impoted role tasks replaces this and this task is not executed
     import_role:
       name: role2
+    when: true
 
 # TASK [include role1] 
 
