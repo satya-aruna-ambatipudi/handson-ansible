@@ -1,0 +1,12 @@
+- name: Demo on import- include on roles
+  hosts: local
+  connection: local
+
+  tasks:
+  - name: call role1
+    include_role:
+      name: role1
+
+  - name: call role2
+    import_role:
+      name: role2

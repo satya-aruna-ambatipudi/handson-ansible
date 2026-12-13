@@ -1,0 +1,3 @@
+- name: print role name
+  debug:
+    msg: "Hi, I am from role2"
