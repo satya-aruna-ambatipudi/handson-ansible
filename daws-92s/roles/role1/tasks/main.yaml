@@ -1,6 +1,8 @@
 - name: print role name
   debug:
     msg: "Hi, I am from role1"
+  tags:
+    - t1
 
 - name: role1 msg-1
   debug:
@@ -13,11 +15,12 @@
 - name: print os
   debug:
     msg: "{{ os }}"
-    
+
 - name: role1 msg-2
   debug:
     msg: "Hi, I am from role1, msg-2"
-
+  tags:
+  - t1
 - name: role1 msg-3
   debug:
     msg: "Hi, I am from role1, msg-3"
