@@ -5,6 +5,10 @@
 - name: role2 msg-1
   debug:
     msg: "Hi, I am from role1, msg-1"
+    
+- name: set os Debian
+  set_fact:
+    os: "Debian"
 
 - name: role2 msg-2
   debug:
