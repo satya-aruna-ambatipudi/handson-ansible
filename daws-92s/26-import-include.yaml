@@ -9,6 +9,32 @@
   - name: include role1 # The included role is called during execution and when this task is executed
     include_role:
       name: role1
+    loop:
+      - one 
+      - two
+
+  - name: import role2 # The included role is called during execution and when this task is executed
+    import_role:
+      name: role2
+    loop:
+      - one
+      - two
+
+  - name: include role1 # The included role is called during execution and when this task is executed
+    include_role:
+      name: role1
+    tags:
+      - t1
+
+  - name: import role2 # The included role is called during execution and when this task is executed
+    import_role:
+      name: role2
+    tags:
+      - t2
+
+  - name: include role1 # The included role is called during execution and when this task is executed
+    include_role:
+      name: role1
     when: os == "Debian" # condition is checked only once on the parent task
 
   - name: import role2 # The impoted role tasks replaces this and this task is not executed
