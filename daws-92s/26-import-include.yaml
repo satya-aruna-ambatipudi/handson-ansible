@@ -6,12 +6,12 @@
     os: RedHat
 
   tasks:
-  - name: include role1 # The included role is called during execution and when this task is executed
-    include_role:
-      name: role1
-    loop:
-      - one 
-      - two
+  # - name: include role1 # The included role is called during execution and when this task is executed
+  #   include_role:
+  #     name: role1
+  #   loop:
+  #     - one 
+  #     - two
 
   - name: include role1 # The included role is called during execution and when this task is executed
     include_role:
@@ -23,17 +23,17 @@
     import_role:
       name: role2
     tags:
-      - t2
+      - t1
 
-  - name: include role1 # The included role is called during execution and when this task is executed
-    include_role:
-      name: role1
-    when: os == "Debian" # condition is checked only once on the parent task
+  # - name: include role1 # The included role is called during execution and when this task is executed
+  #   include_role:
+  #     name: role1
+  #   when: os == "Debian" # condition is checked only once on the parent task
 
-  - name: import role2 # The impoted role tasks replaces this and this task is not executed
-    import_role:
-      name: role2
-    when: os == "Debian"  # condition applies on all the impoted tasks and checked for before executing each task dynamically
+  # - name: import role2 # The impoted role tasks replaces this and this task is not executed
+  #   import_role:
+  #     name: role2
+  #   when: os == "Debian"  # condition applies on all the impoted tasks and checked for before executing each task dynamically
 
 # TASK [include role1] 
 
