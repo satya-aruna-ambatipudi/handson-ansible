@@ -10,6 +10,10 @@
   set_fact:
     os: "Debian"
 
+- name: print os
+  debug:
+    msg: "{{ os }}"
+    
 - name: role1 msg-2
   debug:
     msg: "Hi, I am from role1, msg-2"
