@@ -2,16 +2,19 @@
   hosts: local
   connection: local
 
+  vars:
+    os: RedHat
+
   tasks:
   - name: include role1 # The included role is called during execution and when this task is executed
     include_role:
       name: role1
-    when: true
+    when: os == RedHat
 
   - name: import role2 # The impoted role tasks replaces this and this task is not executed
     import_role:
       name: role2
-    when: true
+    when: os == RedHat
 
 # TASK [include role1] 
 
