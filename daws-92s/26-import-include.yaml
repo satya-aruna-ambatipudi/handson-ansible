@@ -3,10 +3,10 @@
   connection: local
 
   tasks:
-  - name: call role1
+  - name: include role1
     include_role:
       name: role1
 
-  - name: call role2
+  - name: import role2
     import_role:
       name: role2
