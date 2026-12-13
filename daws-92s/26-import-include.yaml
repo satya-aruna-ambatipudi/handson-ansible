@@ -3,10 +3,21 @@
   connection: local
 
   tasks:
-  - name: include role1
+  - name: include role1 # The included role is called during execution and when this task is executed
     include_role:
       name: role1
 
-  - name: import role2
+  - name: import role2 # The impoted role tasks replaces this and this task is not executed
     import_role:
       name: role2
+
+# TASK [include role1] 
+
+# TASK [role1 : print role name] 
+# ok: [localhost] =>
+#   msg: Hi, I am from role1
+
+# TASK [role2 : print role name] 
+# ok: [localhost] =>
+#   msg: Hi, I am from role2
+
